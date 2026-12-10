@@ -14,11 +14,11 @@
 
 ### When to Use `nex` vs. `ripgrep`
 
-| Task | Use | Why |
-| :--- | :--- | :--- |
-| Search notes, specs, ADRs, or docs by topic | **`nex`** | BM25 ranking, stemming, cross-paragraph recall, compact snippets |
-| Trace exact code symbols, regexes, or line numbers | **`rg`** | Exact punctuation/symbol matching (`->`, `::`, `_`), regexes, `file:line` |
-| Verify edits seconds after changing source code | **`rg`** | Zero index staleness on live disk (`nex` relies on `nex index`) |
+| Task                                               | Use       | Why                                                                       |
+| :------------------------------------------------- | :-------- | :------------------------------------------------------------------------ |
+| Search notes, specs, ADRs, or docs by topic        | **`nex`** | BM25 ranking, stemming, cross-paragraph recall, compact snippets          |
+| Trace exact code symbols, regexes, or line numbers | **`rg`**  | Exact punctuation/symbol matching (`->`, `::`, `_`), regexes, `file:line` |
+| Verify edits seconds after changing source code    | **`rg`**  | Zero index staleness on live disk (`nex` relies on `nex index`)           |
 
 ---
 
@@ -35,7 +35,7 @@
 
 ## Installation
 
-Requires **Python 3.10+** with SQLite FTS5 enabled (included in standard Python builds on Linux, macOS, and Windows).
+Requires **Python 3.14+** with SQLite FTS5 enabled (included in standard Python builds on Linux, macOS, and Windows).
 
 ```bash
 git clone <repo-url>
@@ -158,7 +158,7 @@ Body text is stored once inside the content-bearing `docs_fts` virtual table (`d
 ## Development & Tests
 
 ```bash
-python -m unittest discover -s tests
+uv run pytest
 ```
 
-See [`spec.md`](./spec.md) for the full technical specification, schema details, and v0 acceptance criteria.
+See [`spec.md`](./spec.md) for the full technical specification, schema details, and v0 acceptance criteria. The `nex` command is provided by `nex.cli:main`.
