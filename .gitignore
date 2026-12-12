@@ -1,6 +1,4 @@
-cat > .gitignore <<'EOF'
 __pycache__/
 *.py[cod]
 .venv/
 .pytest_cache/
-EOF
